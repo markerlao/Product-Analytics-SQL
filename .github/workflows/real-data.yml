@@ -27,6 +27,7 @@ jobs:
       - run: python scripts/load_shopee.py
       - run: dbt build --profiles-dir . --vars '{events_path: data/events_sample.parquet}'
       - run: python scripts/export_results.py
+      - run: python scripts/size_experiment.py --write --sample-pct ${{ inputs.sample_pct }}
       - uses: actions/upload-artifact@v4
         with:
           name: events-sample
