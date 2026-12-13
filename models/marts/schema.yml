@@ -1,0 +1,26 @@
+version: 2
+
+models:
+  - name: int_sessions
+    description: "One row per session with flags for each funnel step and the revenue it made."
+    columns:
+      - name: session_id
+        data_tests:
+          - not_null
+          - unique
+  - name: fct_funnel
+    description: "Funnel counts per grain (session or user) and step. A step only counts if all earlier steps happened in the same session."
+    columns:
+      - name: grain
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['session', 'user']
+      - name: step
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['view', 'cart', 'purchase']
+      - name: reached
+        data_tests:
+          - not_null
