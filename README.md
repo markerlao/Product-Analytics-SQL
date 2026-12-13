@@ -2,7 +2,7 @@
 
 How I'd analyse a Shopee-style marketplace with SQL. The project uses dbt and DuckDB to look at where shoppers drop out between viewing a product and paying, how many come back in later weeks, and how price and rating vary across categories.
 
-Work in progress. So far there are data loaders for REES46 and the Shopee sample, a session and user funnel in dbt. All of it runs on a tiny fixture in CI.
+Work in progress. So far there are data loaders for REES46 and the Shopee sample, a session and user funnel in dbt, and a pre-registered experiment design with a sample size calculator. All of it runs on a tiny fixture in CI.
 
 ## Data
 
@@ -32,6 +32,7 @@ python scripts/load_rees46.py          # downloads a month, keeps 2% of users
 python scripts/load_shopee.py
 dbt build --profiles-dir . --vars '{events_path: data/events_sample.parquet}'
 python scripts/export_results.py       # writes results/funnel.csv
+python scripts/size_experiment.py      # sample size table
 ```
 
 The manual `real-data` GitHub Actions workflow does the same steps and commits `results/`. It needs the `KAGGLE_API_TOKEN` repo secret.
@@ -46,8 +47,10 @@ models/staging/   stg_events: typed, deduped events
 models/marts/     int_sessions and fct_funnel (session and user funnel)
 tests/            dbt data tests (.sql) and pytest tests (.py)
 analytics/        warehouse.py (read-only DuckDB wrapper), loaders.py (REES46 sampler,
-                  Shopee loader), funnel.py (FunnelReport)
-scripts/          command line scripts for loading data and exporting results
+                  Shopee loader), funnel.py (FunnelReport), experiment.py (sample size)
+scripts/          command line scripts for loading data, exporting results, sizing the test
+docs/             experiment_design.md
+research/         interview_guide.md
 results/          output of the real-data run
 ```
 
