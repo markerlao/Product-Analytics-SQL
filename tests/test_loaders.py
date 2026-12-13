@@ -56,7 +56,9 @@ def test_shopee_loader(tmp_path):
     pd.DataFrame(rows, columns=cols).to_csv(csv, index=False)
 
     assert ShopeeLoader(csv, out).run() == 3
-    df = pd.read_parquet(out).set_index("product_id")
+    # read back with duckdb, pandas would need pyarrow just for this
+    df = duckdb.connect().execute("select * from read_parquet(?)", [str(out)]).df()
+    df = df.set_index("product_id")
     assert df.loc[1, "discount_pct"] == pytest.approx(20.0)
     assert pd.isna(df.loc[2, "rating"])
     assert df.loc[2, "discount_pct"] == 0
