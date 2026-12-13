@@ -2,7 +2,7 @@
 
 How I'd analyse a Shopee-style marketplace with SQL. The project uses dbt and DuckDB to look at where shoppers drop out between viewing a product and paying, how many come back in later weeks, and how price and rating vary across categories.
 
-Work in progress. Day 1 has the dbt project, a staging model, tests and CI running on a tiny fixture.
+Work in progress. So far there are data loaders for REES46 and the Shopee sample, a session and user funnel in dbt. All of it runs on a tiny fixture in CI.
 
 ## Data
 
@@ -23,6 +23,19 @@ pytest -q                    # runs its own dbt build into a temp file
 ruff check .
 ```
 
+Real data (needs a Kaggle account):
+
+```bash
+export KAGGLE_API_TOKEN=...
+pip install kaggle==2.2.5
+python scripts/load_rees46.py          # downloads a month, keeps 2% of users
+python scripts/load_shopee.py
+dbt build --profiles-dir . --vars '{events_path: data/events_sample.parquet}'
+python scripts/export_results.py       # writes results/funnel.csv
+```
+
+The manual `real-data` GitHub Actions workflow does the same steps and commits `results/`. It needs the `KAGGLE_API_TOKEN` repo secret.
+
 Set `SHOP_DUCKDB_PATH` to put the DuckDB file somewhere else.
 
 ## Layout
@@ -30,8 +43,12 @@ Set `SHOP_DUCKDB_PATH` to put the DuckDB file somewhere else.
 ```
 seeds/            tiny fixture in the REES46 schema
 models/staging/   stg_events: typed, deduped events
+models/marts/     int_sessions and fct_funnel (session and user funnel)
 tests/            dbt data tests (.sql) and pytest tests (.py)
-analytics/        Warehouse, a small read-only DuckDB wrapper for Python code
+analytics/        warehouse.py (read-only DuckDB wrapper), loaders.py (REES46 sampler,
+                  Shopee loader), funnel.py (FunnelReport)
+scripts/          command line scripts for loading data and exporting results
+results/          output of the real-data run
 ```
 
 ## Results

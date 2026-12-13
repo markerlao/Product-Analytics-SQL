@@ -1,7 +1,12 @@
--- day 2 swaps this source for the real REES46 sample
+-- the events_path var points at the real sampled parquet, the seed is the default for CI.
+-- the ref sits in the else branch only, so the default build still sees it in the DAG
 with source as (
 
+    {% if var('events_path', '') != '' %}
+    select * from read_parquet('{{ var("events_path") }}')
+    {% else %}
     select * from {{ ref('sample_events') }}
+    {% endif %}
 
 ),
 

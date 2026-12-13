@@ -1,0 +1,40 @@
+# Manual run on the real REES46 + Shopee data. Needs the KAGGLE_API_TOKEN repo secret.
+name: real-data
+
+on:
+  workflow_dispatch:
+    inputs:
+      sample_pct:
+        description: "Percent of users to keep"
+        default: "2"
+
+permissions:
+  contents: write
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt kaggle==2.2.5
+      - run: python scripts/load_rees46.py --sample-pct ${{ inputs.sample_pct }}
+        env:
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+      - run: python scripts/load_shopee.py
+      - run: dbt build --profiles-dir . --vars '{events_path: data/events_sample.parquet}'
+      - run: python scripts/export_results.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: events-sample
+          path: data/events_sample.parquet
+          retention-days: 7
+      - name: Commit results
+        run: |
+          git config user.name "Marcus Lau"
+          git config user.email "marcuslauzhixian@gmail.com"
+          git add results/
+          git diff --cached --quiet || (git commit -m "update real-data results" && git push)
