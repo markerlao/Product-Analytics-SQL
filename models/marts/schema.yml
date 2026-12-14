@@ -24,3 +24,21 @@ models:
       - name: reached
         data_tests:
           - not_null
+  - name: fct_retention
+    description: "Weekly cohort retention, one row per cohort week and week number. Weeks a cohort can't have reached yet are left out."
+    columns:
+      - name: cohort_week
+        data_tests:
+          - not_null
+      - name: week_number
+        data_tests:
+          - not_null
+      - name: cohort_users
+        data_tests:
+          - not_null
+      - name: active_users
+        data_tests:
+          - not_null
+      - name: retention_rate
+        data_tests:
+          - not_null
