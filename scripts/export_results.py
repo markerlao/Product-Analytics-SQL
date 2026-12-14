@@ -5,6 +5,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from analytics.funnel import FunnelReport  # noqa: E402
+from analytics.retention import RetentionReport  # noqa: E402
 from analytics.warehouse import Warehouse  # noqa: E402
 
 
@@ -15,10 +16,14 @@ def main():
             "results/funnel.csv", index=False
         )
         drop = FunnelReport(wh).biggest_drop("session")
+        retention = RetentionReport.from_warehouse(wh)
+        retention.df.to_csv("results/retention.csv", index=False)
     print(
         f"biggest session drop: {drop['from_step']} -> {drop['to_step']}, "
         f"{drop['drop_off_pct']:.1f}% lost"
     )
+    if (retention.df["week_number"] == 1).any():
+        print(f"week 1 average retention: {retention.week_rate(1):.1%}")
 
 
 if __name__ == "__main__":

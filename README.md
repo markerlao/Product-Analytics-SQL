@@ -31,7 +31,7 @@ pip install kaggle==2.2.5
 python scripts/load_rees46.py          # downloads a month, keeps 2% of users
 python scripts/load_shopee.py
 dbt build --profiles-dir . --vars '{events_path: data/events_sample.parquet}'
-python scripts/export_results.py       # writes results/funnel.csv
+python scripts/export_results.py       # writes results/funnel.csv and results/retention.csv
 python scripts/size_experiment.py      # sample size table
 ```
 
@@ -44,10 +44,11 @@ Set `SHOP_DUCKDB_PATH` to put the DuckDB file somewhere else.
 ```
 seeds/            tiny fixture in the REES46 schema
 models/staging/   stg_events: typed, deduped events
-models/marts/     int_sessions and fct_funnel (session and user funnel)
+models/marts/     int_sessions, fct_funnel (session and user funnel), fct_retention
 tests/            dbt data tests (.sql) and pytest tests (.py)
 analytics/        warehouse.py (read-only DuckDB wrapper), loaders.py (REES46 sampler,
-                  Shopee loader), funnel.py (FunnelReport), experiment.py (sample size)
+                  Shopee loader), funnel.py (FunnelReport), retention.py (RetentionReport),
+                  experiment.py (sample size)
 scripts/          command line scripts for loading data, exporting results, sizing the test
 docs/             experiment_design.md
 research/         interview_guide.md
