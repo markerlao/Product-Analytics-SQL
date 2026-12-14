@@ -1,0 +1,17 @@
+product_id,title,currency,initial_price,final_price,discount_pct,rating,reviews,favorite,top_category,seller_rating,flash_sale,domain
+9001,fixture item 1,SGD,20.0,20.0,0,4.8,0,0,fixture category,4.9,false,https://shopee.sg
+9002,fixture item 2,SGD,35.0,28.0,20,,0,0,fixture category,4.5,false,https://shopee.sg
+9003,fixture item 3,SGD,12.5,5.0,60,4.2,0,0,fixture category,4.0,true,https://shopee.sg
+9004,fixture item 4,SGD,80.0,80.0,0,,0,0,fixture category,0,false,https://shopee.sg
+9005,fixture item 5,SGD,50.0,40.0,20,4.9,0,0,fixture category,4.7,false,https://shopee.sg
+9006,fixture item 6,MYR,15.0,15.0,0,,0,0,fixture category,4.6,false,https://shopee.com.my
+9007,fixture item 7,MYR,100.0,70.0,30,4.5,0,0,fixture category,4.8,true,https://shopee.com.my
+9008,fixture item 8,MYR,40.0,20.0,50,4.0,0,0,fixture category,4.1,false,https://shopee.com.my
+9009,fixture item 9,MYR,60.0,57.0,5,,0,0,fixture category,4.3,false,https://shopee.com.my
+9010,fixture item 10,MYR,25.0,25.0,0,4.7,0,0,fixture category,4.9,false,https://shopee.com.my
+9011,fixture item 11,THB,500.0,500.0,0,4.6,0,0,fixture category,4.2,false,https://shopee.co.th
+9012,fixture item 12,THB,900.0,720.0,20,,0,0,fixture category,4.4,false,https://shopee.co.th
+9013,fixture item 13,THB,300.0,120.0,60,3.9,0,0,fixture category,3.8,true,https://shopee.co.th
+9014,fixture item 14,THB,1200.0,1200.0,0,,0,0,fixture category,4.9,false,https://shopee.co.th
+9015,fixture item 15,THB,450.0,360.0,20,4.4,0,0,fixture category,4.5,false,https://shopee.co.th
+9016,fixture item 16,THB,250.0,225.0,10,,0,0,fixture category,4.1,false,https://shopee.co.th

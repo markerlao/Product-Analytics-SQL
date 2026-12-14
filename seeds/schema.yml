@@ -15,3 +15,20 @@ seeds:
         price: double
         user_id: bigint
         user_session: varchar
+  - name: sample_shopee_products
+    description: "Made-up fixture in the schema ShopeeLoader writes, so CI can run dbt without the real sample. Not real data."
+    config:
+      column_types:
+        product_id: bigint
+        title: varchar
+        currency: varchar
+        initial_price: double
+        final_price: double
+        discount_pct: double
+        rating: double
+        reviews: bigint
+        favorite: bigint
+        top_category: varchar
+        seller_rating: double
+        flash_sale: boolean
+        domain: varchar
