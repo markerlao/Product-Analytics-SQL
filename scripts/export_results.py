@@ -15,6 +15,15 @@ def main():
         wh.query("select * from fct_funnel order by grain, step_order").to_csv(
             "results/funnel.csv", index=False
         )
+        wh.query("select * from fct_shopee_markets order by products desc").to_csv(
+            "results/shopee_markets.csv", index=False
+        )
+        wh.query("select * from fct_shopee_price_quartiles order by price_quartile").to_csv(
+            "results/shopee_price_quartiles.csv", index=False
+        )
+        wh.query("select * from fct_shopee_discount_bands order by band_order").to_csv(
+            "results/shopee_discount_bands.csv", index=False
+        )
         drop = FunnelReport(wh).biggest_drop("session")
         retention = RetentionReport.from_warehouse(wh)
         retention.df.to_csv("results/retention.csv", index=False)

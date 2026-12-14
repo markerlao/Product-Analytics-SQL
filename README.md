@@ -30,8 +30,8 @@ export KAGGLE_API_TOKEN=...
 pip install kaggle==2.2.5
 python scripts/load_rees46.py          # downloads a month, keeps 2% of users
 python scripts/load_shopee.py
-dbt build --profiles-dir . --vars '{events_path: data/events_sample.parquet}'
-python scripts/export_results.py       # writes results/funnel.csv and results/retention.csv
+dbt build --profiles-dir . --vars '{events_path: data/events_sample.parquet, shopee_path: data/shopee_products.parquet}'
+python scripts/export_results.py       # writes the results/*.csv files
 python scripts/size_experiment.py      # sample size table
 ```
 
