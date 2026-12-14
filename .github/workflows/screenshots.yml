@@ -1,0 +1,44 @@
+# Rebuilds the README charts and the app screenshot from results/ after the real-data run.
+name: screenshots
+
+on:
+  workflow_dispatch:
+  workflow_run:
+    workflows: [real-data]
+    types: [completed]
+
+permissions:
+  contents: write
+
+jobs:
+  shots:
+    runs-on: ubuntu-latest
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: app/requirements.txt
+      - run: pip install -r app/requirements.txt matplotlib==3.11.2 playwright==1.63.0
+      - run: python -m playwright install --with-deps chromium
+      - run: python scripts/make_charts.py
+      - name: Start the app
+        run: |
+          streamlit run app/main.py --server.headless true --server.port 8501 &
+          for i in $(seq 1 30); do
+            curl -sf http://localhost:8501/_stcore/health && exit 0
+            sleep 2
+          done
+          echo "app did not start"
+          exit 1
+      - run: python scripts/screenshot_app.py
+      - name: Commit screenshots
+        run: |
+          git config user.name "Marcus Lau"
+          git config user.email "marcuslauzhixian@gmail.com"
+          git add docs/img/
+          git diff --cached --quiet || (git commit -m "update screenshots" && git push)
