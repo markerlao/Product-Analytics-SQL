@@ -22,3 +22,16 @@ models:
       - name: session_id
         data_tests:
           - not_null
+  - name: stg_shopee_products
+    description: "One row per Shopee listing. Prices are in the listing's own currency."
+    columns:
+      - name: product_id
+        data_tests:
+          - not_null
+          - unique
+      - name: currency
+        data_tests:
+          - not_null
+      - name: final_price
+        data_tests:
+          - not_null

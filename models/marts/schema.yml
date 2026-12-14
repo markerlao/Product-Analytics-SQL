@@ -42,3 +42,39 @@ models:
       - name: retention_rate
         data_tests:
           - not_null
+  - name: fct_shopee_markets
+    description: "One row per currency. Prices stay in local currency, so they are never added across markets."
+    columns:
+      - name: currency
+        data_tests:
+          - not_null
+          - unique
+      - name: products
+        data_tests:
+          - not_null
+      - name: median_price
+        data_tests:
+          - not_null
+  - name: fct_shopee_price_quartiles
+    description: "Rating and discount stats by price quartile, with quartiles worked out inside each market."
+    columns:
+      - name: price_quartile
+        data_tests:
+          - not_null
+          - unique
+      - name: products
+        data_tests:
+          - not_null
+  - name: fct_shopee_discount_bands
+    description: "Rating and seller rating by discount band. Listings with no discount figure are left out."
+    columns:
+      - name: band_order
+        data_tests:
+          - not_null
+          - unique
+      - name: discount_band
+        data_tests:
+          - not_null
+      - name: products
+        data_tests:
+          - not_null
