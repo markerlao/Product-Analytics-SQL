@@ -119,10 +119,12 @@ Built with AI coding assistance. The design decisions below are mine.
 
 ## Decisions & what I'd change
 
-<!-- Write this yourself, 150-250 words. Some prompts:
-- Why REES46 as a stand-in for Shopee, and what could make its funnel look different from a real Shopee funnel?
-- Why dedupe exact repeated rows in staging instead of later in the funnel models?
-- Why dbt + DuckDB instead of plain SQL files or pandas?
-- Why a made-up fixture for CI instead of a slice of the real data?
-- What would you change if you had a full year of events instead of one month?
--->
+**Why REES46?** Shopee doesn't publish event logs, so I picked real behaviour from the wrong store over fake behaviour from the right one. REES46 is one store that sells a lot of electronics, with no vouchers, coins or per-shop shipping. Shipping came up in 5 of my 20 interviews and REES46 can't show it. With 6 of 20 people waiting for deals, I'd expect Shopee to have more cart adds and a lower cart to purchase rate than 50.9%.
+
+**Why dedupe in staging?** The duplicates come from the raw export, so I fix them once and every model gets clean rows. They wouldn't change the funnel flags, but they would inflate `purchase_revenue`. The cost is that two real, identical events in the same second get merged too.
+
+**Why dbt + DuckDB?** DuckDB needs no server and handles millions of rows on a laptop. dbt works out the build order and keeps tests next to the models. pandas would cope with the 2% sample, but a full month would be heavy on memory. The cost is more setup, plus Jinja in the SQL.
+
+**Why a made-up fixture?** CI runs in seconds with no secrets, and I know the exact right answers. It misses real-data surprises, so the manual `real-data` workflow covers those.
+
+**With a full year** I'd measure Day-30 and Day-90 retention, use the first month as a lookback so regulars don't count as new users, and compare sale days with normal days. I'd also make the models incremental.
